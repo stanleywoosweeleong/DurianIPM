@@ -21,6 +21,7 @@ import { coverFor } from '../core/photos.js';
 import { STAGES } from '../core/stages.js';
 import { href } from '../hooks/useRoute.js';
 import { StagePicker, KillsBadges } from '../ui/StagePicker.jsx';
+import { screenOf } from '../core/screen.js';
 
 import { WikiCover } from '../components/WikiPhotoStrip.jsx';
 
@@ -32,6 +33,17 @@ const TOX_TONE = { Ia: 'red', Ib: 'red', II: 'amber', III: 'grey', U: 'green', N
 
 export const moaCode = (info) => (info.irac ? `IRAC ${info.irac}` : info.key.startsWith('FRAC') ? info.key : null);
 
+// EU/China screen note on a product (screen.js): red for China, grey for EU. Shown, never used to hide.
+export function ScreenTag({ c, size = 'chip' }) {
+  const { ui } = useLang();
+  const sc = screenOf(c);
+  if (!sc.level) return null;
+  const cls = size === 'chip' ? 'text-[0.6875rem] px-1.5 py-0.5' : 'text-[0.75rem] px-2 py-0.5';
+  return sc.china
+    ? <span className={`${cls} rounded-md border border-rose-400 text-rose-800 font-extrabold whitespace-nowrap`}>{ui('chem.chinaBadge')}</span>
+    : <span className={`${cls} rounded-md border border-slate-300 text-slate-500 font-bold whitespace-nowrap`}>{ui('chem.euBadge')}</span>;
+}
+
 export function ChemChip({ c }) {
   const { t } = useLang();
   return (
@@ -40,6 +52,7 @@ export function ChemChip({ c }) {
       <span>{t(c.name)}</span>
       {c.bee === 'high' && <Icon name="bee" className="w-4 h-4 text-rose-600" />}
       {(c.tox === 'Ia' || c.tox === 'Ib') && <span className="text-rose-700 text-[0.75rem]">WHO {c.tox}</span>}
+      <ScreenTag c={c} />
     </a>
   );
 }

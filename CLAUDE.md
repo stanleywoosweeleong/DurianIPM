@@ -33,6 +33,20 @@ do not "tidy them away".
   water moulds). Same rule in the sister apps.
 - **Never name actives banned in Malaysia** anywhere in visible text (only the search answer
   in `REMOVED` may). Tests enforce this, in all three languages.
+- **EU/China screen — shown, never used to hide** (`src/core/screen.js`, owner's decision Dec 2026).
+  This app follows the Malaysian register. The sister apps (trunk disease, Pinholeborer) and the
+  Fieldwise reference go further and list only actives approved in the EU and not banned in China;
+  here the same screen is a note on the product, at two levels: **China** (strong, red: banned or
+  restricted for durian in China, the export market — MARA 2026 list) and **EU** (quiet, grey: not
+  approved in the EU). Ranking (`recommend.js`): among options with the same rating, after Mr. Ganick
+  and organic, an option with a product that passes comes first; inside an option, passing products
+  are listed first unless the option has an explicit `only` list (that order is the evidence order).
+  **Facts must match the sister apps** (what works on durian Fusarium, how pyrethroids ranked in the
+  US trials…); only the product policy differs, on purpose — do not "fix" that as an inconsistency.
+- **Newer actives not yet confirmed on the Malaysian register** (oxathiapiprolin, fluopicolide,
+  fluazinam, fludioxonil, mandipropamid — added from the durian fungicide research) carry the
+  `checkReg` caution: ask the dealer for the LRMP registration before buying. Remove the caution
+  once a product's registration is confirmed.
 - **China MRL** (`src/core/mrl.js`, GB 2763-2026): a durian or fruit-group limit if set,
   otherwise "none set". The 0.01 mg/kg is the **EU/Japan default** — a safe target, not a
   China rule; never word it as China's default.

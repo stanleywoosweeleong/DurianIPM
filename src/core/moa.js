@@ -245,6 +245,30 @@ export const MOA = {
     route: ['contact', 'translaminar'], stages: [], bee: 'low', resistance: 'low',
     note: { en: 'FRAC U18 (formerly FRAC 26; target site officially unknown). Specific to Rhizoctonia; low toxicity to people and bees.', zh: 'FRAC U18（原FRAC 26；官方认定作用位点未知）。专门针对丝核菌；对人和蜜蜂低毒。' },
   },
+  'FRAC 49': {
+    kind: 'fungicide',
+    name: { en: 'Oxathiapiprolin', zh: '氟噻唑吡乙酮', ms: 'Oxathiapiprolin' },
+    how: { en: 'Blocks a lipid-transfer protein that water moulds (Phytophthora, Pythium) need. Very active at low rates; preventive.', zh: '阻断卵菌（疫霉、腐霉）所需的一种脂质转运蛋白。低剂量即有很强活性；以预防为主。', ms: 'Menyekat protein pemindah lipid yang diperlukan kulat air (Phytophthora, Pythium). Sangat aktif pada kadar rendah; pencegahan.' },
+    route: ['systemic'], stages: [], bee: 'low', resistance: 'medium',
+  },
+  'FRAC 43': {
+    kind: 'fungicide',
+    name: { en: 'Fluopicolide', zh: '氟吡菌胺', ms: 'Fluopicolide' },
+    how: { en: 'Disrupts the cell skeleton of water moulds (Phytophthora). Use in a mixture or rotation with another water-mould group.', zh: '破坏卵菌（疫霉）的细胞骨架。须与另一组防卵菌药剂混用或轮换。', ms: 'Merosakkan rangka sel kulat air (Phytophthora). Guna dalam campuran atau giliran dengan kumpulan lain untuk kulat air.' },
+    route: ['systemic'], stages: [], bee: 'low', resistance: 'medium',
+  },
+  'FRAC 29': {
+    kind: 'fungicide',
+    name: { en: 'Fluazinam', zh: '氟啶胺', ms: 'Fluazinam' },
+    how: { en: 'Cuts the energy supply of fungi and water moulds at many points; a protectant with low resistance risk.', zh: '在多个环节切断真菌和卵菌的能量供应；保护性药剂，抗性风险低。', ms: 'Memutuskan bekalan tenaga kulat dan kulat air di banyak titik; pelindung dengan risiko kerintangan rendah.' },
+    route: ['contact'], stages: [], bee: 'low', resistance: 'low',
+  },
+  'FRAC 12': {
+    kind: 'fungicide',
+    name: { en: 'Fludioxonil', zh: '咯菌腈', ms: 'Fludioxonil' },
+    how: { en: 'Disturbs the signalling a fungus uses to control its water balance. Strong on many true fungi, not on water moulds.', zh: '干扰真菌调节水分平衡的信号。对许多真菌活性强，对卵菌无效。', ms: 'Mengganggu isyarat yang digunakan kulat untuk mengawal imbangan air. Kuat terhadap banyak kulat sebenar, bukan kulat air.' },
+    route: ['contact'], stages: [], bee: 'low', resistance: 'medium',
+  },
   'FRAC 21': {
     kind: 'fungicide',
     name: { en: 'Cyazofamid', zh: '氰霜唑' },

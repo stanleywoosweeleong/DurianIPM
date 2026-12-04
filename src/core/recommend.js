@@ -5,6 +5,7 @@ import { CROSS_RESISTANCE_CLUSTERS, toxSev } from './moaDb.js';
 import { CHEMICALS, USABLE_ROWS, moaInfo, moaKeyFromIrac, REMOVED } from './chemDb.js';
 import { CHART_FOR_GROUP } from './rotation.js';
 import { ganickFor } from './ganick.js';
+import { screenOf } from './screen.js';
 
 const FIT_SCORE = { best: 3, good: 2, limited: 1 };
 // An option holding a Mr. Ganick product made for this pest ranks above every
@@ -14,6 +15,9 @@ const FIT_SCORE = { best: 3, good: 2, limited: 1 };
 const GANICK_FLOOR = 1.5;
 const TIE_GANICK = 0.1;
 const TIE_ORGANIC = 0.05;
+// The EU/China screen (screen.js) only breaks ties: among options with the same rating, after Mr. Ganick and
+// organic, an option whose products pass the screen comes before one whose products all fail it.
+const TIE_SCREEN = 0.02;
 const chemByEn = new Map(CHEMICALS.map(c => [c.name.en, c]));
 const clusterOf = (irac) => CROSS_RESISTANCE_CLUSTERS.find(c => c.groups.includes(irac));
 
@@ -34,9 +38,9 @@ function activesFor(group, key, only) {
   } else {
     list = CHEMICALS.filter(c => c.moa === key);
   }
-  // gentlest first: WHO class, then bee hazard
+  // products that pass the EU/China screen first, then gentlest first: WHO class, then bee hazard
   const beeRank = { low: 0, wet: 1, mod: 1, high: 2 };
-  return list.sort((a, b) => toxSev(a.name.en) - toxSev(b.name.en) || (beeRank[a.bee] ?? 0) - (beeRank[b.bee] ?? 0));
+  return list.sort((a, b) => screenOf(a).level - screenOf(b).level || toxSev(a.name.en) - toxSev(b.name.en) || (beeRank[a.bee] ?? 0) - (beeRank[b.bee] ?? 0));
 }
 
 /**
@@ -73,6 +77,7 @@ export function recommend(group, ctx = {}) {
     if (brand.length && score < GANICK_FLOOR) score = GANICK_FLOOR;
     if (brand.length) score += TIE_GANICK;
     else if (actives.some(a => a.organic)) score += TIE_ORGANIC;
+    if (actives.some(a => screenOf(a).level === 0)) score += TIE_SCREEN;
 
     const activeBee = actives.some(a => a.bee === 'high') ? 'high' : actives.some(a => a.bee === 'mod' || a.bee === 'wet') ? 'medium' : null;
     const bee = activeBee === 'high' || info.bee === 'high' ? 'high' : (activeBee || info.bee);

@@ -80,6 +80,12 @@ const LOCAL = [
   X('cyazofamid', 'Cyazofamid', '氰霜唑', 'FRAC 21', 'fungicide'),
   X('validamycin', 'Validamycin A', '井冈霉素', 'FRAC U18', 'fungicide', { aliases: ['validamycin', 'validoxylamine'] }),
   X('dimethomorph', 'Dimethomorph', '烯酰吗啉', 'FRAC 40', 'fungicide'),
+  // Added Dec 2026 from the durian fungicide research; the app has not confirmed their Malaysian registration.
+  X('mandipropamid', 'Mandipropamid', '双炔酰菌胺', 'FRAC 40', 'fungicide', { caution: 'checkReg' }),
+  X('oxathiapiprolin', 'Oxathiapiprolin', '氟噻唑吡乙酮', 'FRAC 49', 'fungicide', { caution: 'checkReg' }),
+  X('fluopicolide', 'Fluopicolide', '氟吡菌胺', 'FRAC 43', 'fungicide', { caution: 'checkReg' }),
+  X('fluazinam', 'Fluazinam', '氟啶胺', 'FRAC 29', 'fungicide', { caution: 'checkReg' }),
+  X('fludioxonil', 'Fludioxonil', '咯菌腈', 'FRAC 12', 'fungicide', { caution: 'checkReg' }),
   X('phosphonate', 'Phosphorous acid / potassium phosphonate', '亚磷酸 / 亚磷酸钾', 'FRAC P07', 'fungicide', { aliases: ['phosphonic', 'phosphite'] }),
   X('fosetyl', 'Fosetyl-aluminium', '三乙膦酸铝', 'FRAC P07', 'fungicide', { aliases: ['fosetyl', '乙磷铝'] }),
   X('copper', 'Copper hydroxide / oxychloride', '氢氧化铜 / 氧氯化铜', 'FRAC M01', 'fungicide', { aliases: ['copper', 'bordeaux', '波尔多液', '铜'] }),
@@ -133,6 +139,7 @@ export const organicNote = (c) => ORGANIC_NOTE[c.id] || ORGANIC_NOTE.default;
 export const CAUTION_TEXT = {
   export: { en: 'Not approved in the EU and under tight residue limits in several markets — check your buyer\'s requirements before using near harvest.', zh: '欧盟未批准，多个市场残留限量严格——临近采收使用前请确认买家要求。' },
   pets: { en: 'Poisonous to dogs, cats and wildlife. Prefer iron-phosphate baits.', zh: '对狗、猫和野生动物有毒。优先使用磷酸铁饵剂。' },
+  checkReg: { en: 'Newer active with durian or tree evidence. This app has not confirmed it on the Malaysian register (LRMP): ask your dealer for the registration before you buy.', zh: '有榴莲或树木证据的较新成分。本应用尚未确认它已在马来西亚农药局（LRMP）登记：购买前请向经销商确认登记。', ms: 'Bahan aktif lebih baharu dengan bukti pada durian atau pokok. Aplikasi ini belum mengesahkan pendaftarannya dengan Lembaga Racun Makhluk Perosak (LRMP): tanya pengedar anda tentang pendaftaran sebelum membeli.' },
 };
 
 // ── Search-only notices for banned / highly hazardous actives ──────────────

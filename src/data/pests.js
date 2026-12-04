@@ -755,7 +755,7 @@ export const ALL_PESTS = [
     hiding: { en: 'Deep inside the xylem', zh: '木质部深处' },
     symptoms: { en: 'Tiny, dense "pinholes" in the bark. Fine, white, powdery frass expelled from holes. Severe vascular decline in older trees.', zh: '树皮上密集的微小"针孔"。从孔中排出细小的白色粉末状虫粪。导致老树严重的维管衰退。' },
     activity: 'Crepuscular',
-    lifecycle: { en: 'Adult beetles bore deep into the wood to cultivate ambrosia fungi to feed their larvae. They are heavily attracted to ethanol emitted by stressed, diseased, or over-watered trees. A primary cause of sudden tree death in mature orchards.', zh: '成虫钻入木材深处培养豚草真菌(Ambrosia)来喂养幼虫。它们会被受压、生病或水涝树木散发的乙醇气味强烈吸引。是成熟果园树木猝死的主要原因之一。' },
+    lifecycle: { en: 'Adult beetles bore deep into the wood to cultivate ambrosia fungi to feed their larvae. They are heavily attracted to ethanol emitted by stressed, diseased, or over-watered trees. Usually a sign of a stressed or diseased tree; the fungus they carry can kill branches.', zh: '成虫钻入木材深处培养共生真菌（食菌小蠹的“ambrosia 真菌”）来喂养幼虫。它们会被受压、生病或水涝树木散发的乙醇气味强烈吸引。通常是树体衰弱或有病的信号；它们携带的真菌能杀死枝条。', ms: 'Kumbang dewasa mengorek jauh ke dalam kayu untuk menternak kulat ambrosia sebagai makanan larvanya. Ia sangat tertarik kepada etanol daripada pokok yang tertekan, berpenyakit atau terlalu banyak air. Biasanya tanda pokok yang tertekan atau berpenyakit; kulat yang dibawanya boleh mematikan dahan.' },
     symbiosis: { en: 'Cultivates and feeds exclusively on Ambrosia fungi.', zh: '培养并专门以豚草真菌(Ambrosia fungi)为食。' },
     severity: 5,
     control: { en: 'Improve tree vigor. Bio-control: Beauveria bassiana. Treat trunks with systemic penetrants. Remove dead/dying trees immediately.', zh: '提高树木活力。生物防治：白僵菌。使用具有渗透性的内吸杀虫剂处理树干。立即移除枯死/濒死的树木。' },

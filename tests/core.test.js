@@ -336,3 +336,30 @@ test('farmers\' names for Phytophthora (黑头病 / canker / kanker) find it in 
     assert.ok(ids.includes('phytophthora'), `"${q}" should find Phytophthora, got ${ids.join(', ') || 'nothing'}`);
   }
 });
+
+// EU / China screen (option C): shown as a note, never used to hide; breaks ties in the ranking.
+import { screenOf, passesScreen, CHINA } from '../src/core/screen.js';
+test('EU/China screen: China first, then EU, every flagged id exists', () => {
+  const byId = (id) => CHEMICALS.find(c => c.id === id);
+  for (const id of Object.keys(CHINA)) assert.ok(byId(id), id);
+  assert.equal(screenOf(byId('fipronil')).level, 2);
+  assert.equal(screenOf(byId('dimethoate')).level, 2);
+  assert.equal(screenOf(byId('hexaconazole')).level, 1);
+  assert.equal(screenOf(byId('permethrin')).level, 1);
+  assert.ok(passesScreen(byId('tebuconazole')));
+  assert.ok(passesScreen(byId('malathion')), 'malathion: EU note only, still approved');
+  assert.ok(passesScreen(byId('copper')));
+  assert.ok(CHEMICALS.some(c => screenOf(c).level > 0) && CHEMICALS.every(c => screenOf(c).level < 3));
+});
+test('EU/China screen never hides a product, and passing products come first in an option', () => {
+  for (const g of GROUPS) {
+    const { options } = recommend(g);
+    for (const o of options) {
+      if (o.only) continue; // an explicit list keeps its evidence order
+      const lv = o.actives.map(a => screenOf(a).level);
+      assert.deepEqual(lv, [...lv].sort((a, b) => a - b), `${g.id} ${o.moa}`);
+    }
+  }
+  const root = recommend(GROUPS.find(g => g.id === 'root-fungi'));
+  assert.ok(root.options.find(o => o.moa === 'FRAC 3').actives.some(a => a.id === 'hexaconazole'), 'screen-failing product still listed');
+});

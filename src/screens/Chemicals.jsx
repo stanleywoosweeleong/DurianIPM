@@ -13,7 +13,8 @@ import { groupsForMoa } from '../core/recommend.js';
 import { GROUP_FOR_CHART } from '../core/rotation.js';
 import { href } from '../hooks/useRoute.js';
 import { MrlCard } from '../ui/MrlLine.jsx';
-import { moaCode, TOX_TONE } from './GroupPage.jsx';
+import { moaCode, TOX_TONE, ScreenTag } from './GroupPage.jsx';
+import { screenOf, CHINA_SOURCE, EU_SOURCE } from '../core/screen.js';
 
 const KINDS = ['all', 'organic', 'insecticide', 'fungicide'];
 const KIND_LABEL = {
@@ -78,7 +79,8 @@ export function ChemicalList({ initialKind = 'all' }) {
         {!removed && list.length === 0 && <Callout tone="grey" icon="search">{ui('chem.none')}</Callout>}
         {list.map(c => <ChemRow key={c.id} c={c} />)}
       </div>
-      <p className="mt-4 text-[0.8125rem] text-slate-500">{ui('chem.legal')} {CHEMICALS.length} {ui('chem.count')} · {LAST_REVIEWED}</p>
+      <p className="mt-4 text-[0.8125rem] text-slate-500 leading-snug">{ui('chem.screenKey')}</p>
+      <p className="mt-2 text-[0.8125rem] text-slate-500">{ui('chem.legal')} {CHEMICALS.length} {ui('chem.count')} · {LAST_REVIEWED}</p>
     </div>
   );
 }
@@ -96,6 +98,7 @@ function ChemRow({ c }) {
           {c.site && <Badge tone={SITE_TONE[c.site]}>{SITE_LABEL(lmap, c.site)}</Badge>}
           {c.bee === 'high' && <Badge tone="red"><Icon name="bee" className="w-3.5 h-3.5" /></Badge>}
           {(c.tox === 'Ia' || c.tox === 'Ib') && <Badge tone="red">WHO {c.tox}</Badge>}
+          <ScreenTag c={c} size="row" />
         </div>
       </div>
       <Icon name="chevron" className="w-5 h-5 text-slate-400" />
@@ -128,8 +131,15 @@ export function ChemicalDetail({ id }) {
         <Badge tone="green">{moaCode(info) || t(info.name)}</Badge>
         <Badge>{t(info.name)}</Badge>
         {c.site && <Badge tone={SITE_TONE[c.site]}>{SITE_LABEL(lmap, c.site)}</Badge>}
+        <ScreenTag c={c} size="row" />
       </div>
 
+      {screenOf(c).china && (
+        <div className="mt-3"><Callout tone="red" icon="warn" title={ui('chem.chinaTitle')}>
+          {t(screenOf(c).china)} {ui('chem.chinaWhy')}
+          <span className="block mt-1 text-[0.8125rem]">{ui('chem.screenSource')}: <a href={CHINA_SOURCE.url} onClick={e => openExternal(e, CHINA_SOURCE.url)} className="underline">{CHINA_SOURCE.t}</a></span>
+        </Callout></div>
+      )}
       {c.hhpNote && <div className="mt-3"><Callout tone="amber" title={ui('chem.hhpNote')}><G>{t(c.hhpNote)}</G> <a href={href('learn/hazard')} className="font-extrabold underline">{ui('chem.hhpLearn')}</a></Callout></div>}
       {c.organic && <div className="mt-3"><Callout tone="lime" icon="leaf" title={ui('chem.organic')}><G>{t(organicNote(c))}</G></Callout></div>}
       {c.caution && <div className="mt-3"><Callout><G>{t(CAUTION_TEXT[c.caution])}</G></Callout></div>}
@@ -170,7 +180,7 @@ export function ChemicalDetail({ id }) {
           {c.beneficial && <Row label={ui('chem.beneficial')}>{t(BENEFICIAL_LABEL[c.beneficial])}</Row>}
           {c.fungusCompat && <Row label={ui('chem.fungus')}>{t(FUNGUS_LABEL[c.fungusCompat])}</Row>}
           {c.env.length > 0 && <Row label={ui('chem.timing')}>{c.env.map(e => <div key={e}>{t(ENV_LABEL[e])}</div>)}</Row>}
-          {c.eu && <Row label={ui('chem.eu')}>{t(c.eu)}</Row>}
+          {screenOf(c).euText && <Row label={ui('chem.eu')}>{t(screenOf(c).euText)} <span className="text-[0.8125rem] text-slate-500">({ui('chem.screenSource')}: <a href={EU_SOURCE.url} onClick={e => openExternal(e, EU_SOURCE.url)} className="underline">{EU_SOURCE.t}</a>)</span></Row>}
           <Row label={ui('chem.phi')}>{ui('chem.phiText')}</Row>
         </div>
       </Fold>
