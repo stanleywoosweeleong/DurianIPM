@@ -16,7 +16,7 @@ import {
 } from './moaDb.js';
 import { MOA } from './moa.js';
 
-export const LAST_REVIEWED = '2026-11';
+export const LAST_REVIEWED = '2026-12';
 
 /** IRAC sub-group code from the rotation DB → MoA class key used by the pest groups. */
 export function moaKeyFromIrac(g) {

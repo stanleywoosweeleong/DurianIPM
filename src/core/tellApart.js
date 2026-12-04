@@ -63,7 +63,7 @@ export const TELL_APART = {
   sameTitle: s3('Either way, the first steps are the same', '不管是哪一种，前几步都一样', 'Apa pun jenisnya, langkah pertama sama'),
   same: [
     s3('Cut back to healthy wood, burn the prunings, and seal the cuts the same day with Trichoderma paste.', '剪到健康木质部，剪下的烧掉，切口当天涂木霉膏封好。', 'Potong hingga kayu sihat, bakar sisa pangkasan, dan tutup luka pada hari yang sama dengan pes Trichoderma.'),
-    s3('If it is Fusarium: also deal with the pinhole borers and burn bored dead wood. No spray has been tested against Fusarium on durian.', '如果是镰刀菌：还要处理小蠹，被蛀的枯木也要烧掉。榴莲上还没有针对镰刀菌试验过的药。', 'Jika Fusarium: kawal juga kumbang lubang jarum dan bakar kayu mati yang dikorek. Belum ada semburan yang diuji terhadap Fusarium pada durian.'),
+    s3('If it is Fusarium: also deal with the pinhole borers and burn bored dead wood. No spray has been field-tested against Fusarium on durian; in laboratory tests tebuconazole and fludioxonil worked.', '如果是镰刀菌：还要处理小蠹，被蛀的枯木也要烧掉。榴莲上还没有针对镰刀菌的田间药剂试验；室内试验中戊唑醇和咯菌腈有效。', 'Jika Fusarium: kawal juga kumbang lubang jarum dan bakar kayu mati yang dikorek. Belum ada semburan yang diuji di ladang terhadap Fusarium pada durian; dalam ujian makmal, tebuconazole dan fludioxonil berkesan.'),
     s3('If it is dieback: fungicide paint on the cuts (triazoles, copper) has evidence from other crops.', '如果是枝枯：切口涂杀菌剂（三唑类、铜剂）在其他作物上有证据。', 'Jika mati rosot: racun kulat yang disapu pada luka (triazol, kuprum) ada bukti daripada tanaman lain.'),
   ],
   phyto: s3(
