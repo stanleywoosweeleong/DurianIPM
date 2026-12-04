@@ -52,6 +52,8 @@ do not "tidy them away".
   China rule; never word it as China's default.
 - Owner's field knowledge, already decided:
   - Trunk cankers: **scrape, never cut** into the trunk.
+  - Metalaxyl-M is the **quick fix** many Malaysian farmers use on Phytophthora: rated Good, framed as a
+    rescue (not routine) with the resistance warning — do not downgrade it on resistance reports alone.
   - Fosetyl-Al gave poor results in the owner's hands; phosphonate is the main tool, and trunk
     injection is "one of the ways" (it wounds the trunk), alongside bark spray.
   - Fruit flies are a **minor** durian pest. Plant bugs mainly matter on **young trees**.
